@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasane Teto - El Mejor Banco de Voz</title>
+    <style>
+        /* Variables de Color (Inspiradas en Teto) */
+        :root {
+            --primary-color: #ff1493; /* Rosa/Rojo Teto */
+            --secondary-color: #333333; /* Gris Oscuro */
+            --accent-color: #ff4fa8;
+            --light-bg: #f9f9f9;
+            --white: #ffffff;
+            --text-color: #222222;
+        }
+
+        /* Estilos Generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+        }
+
+        body {
+            background-color: var(--light-bg);
+            line-height: 1.6;
+        }
+
+        /* Barra de Navegación */
+        header {
+            background-color: var(--secondary-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Sección Hero (Inicio) */
+        #inicio {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1920') no-repeat center center/cover;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        #inicio h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        #inicio h1 span {
+            color: var(--primary-color);
+        }
+
+        #inicio p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 25px;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-color);
+            transform: scale(1.05);
+        }
+
+        /* Secciones de Contenido */
+        .section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        /* Sección Historia */
+        .historia-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .historia-text {
+            flex: 12;
+            min-width: 300px;
+        }
+
+        .historia-text p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* Contenedor de la Imagen de Teto */
+        .teto-img-container {
+            flex: 10;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, rgba(255,20,147,0.15) 0%, rgba(0,0,0,0) 70%);
+            padding: 10px;
+        }
+
+        .teto-img {
+            max-width: 100%;
+            height: auto;
+            max-height: 450px;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2));
+            transition: transform 0.3s ease;
+        }
+
+        .teto-img:hover {
+            transform: scale(1.03);
+        }
+
+        /* Sección Razones (Grid) */
+        #razones {
+            background-color: var(--white);
+        }
+
+        .grid-razones {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--light-bg);
+            padding: 30px;
+            border-radius: 10px;
+            border-top: 5px solid var(--primary-color);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        /* Sección Canciones */
+        .canciones-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cancion-item {
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .cancion-item span {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .enlace-cancion {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 2px solid var(--primary-color);
+            transition: color 0.2s;
+        }
+
+        .enlace-cancion:hover {
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a {
+            color: var(--primary-color);
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsividad */
+        @media (max-width: 768px) {
+            #inicio h1 { font-size: 2.5rem; }
+            .nav-container { flex-direction: column; gap: 15px; }
+            nav a { margin: 0 10px; }
+            .teto-img { max-height: 350px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado y Navegación -->
+    <header>
+        <div class="nav-container">
+            <a href="#inicio" class="logo">Kasane Teto 🥖</a>
+            <nav>
+                <a href="#inicio">Inicio</a>
+                <a href="#historia">Historia</a>
+                <a href="#razones">¿Por qué ella?</a>
+                <a href="#canciones">Canciones</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sección de Inicio (Hero) -->
+    <section id="inicio">
+        <h1>La Reina Virtual: <span>Kasane Teto</span></h1>
+        <p>De una broma de April Fools a convertirse en el banco de voz más versátil, expresivo e icónico de la música digital moderna.</p>
+        <a href="#razones" class="btn">Descubre por qué es la mejor</a>
+    </section>
+
+    <!-- Sección Historia -->
+    <section id="historia" class="section">
+        <h2 class="section-title">De Broma a Leyenda</h2>
+        <div class="historia-content">
+            <div class="historia-text">
+                <p>Nacida el 1 de abril de 2008 como una elaborada broma de los usuarios del foro 2ch (haciéndola pasar por el próximo gran lanzamiento de Vocaloid), Kasane Teto superó sus humildes y cómicos orígenes.</p>
+                <p>La comunidad se enamoró tanto de su diseño y concepto que decidieron darle una voz real a través de la plataforma gratuita <strong>UTAU</strong>. A lo largo de los años, su evolución la llevó a dar el salto definitivo en 2023 hacia <strong>Synthesizer V AI</strong>, consolidándola como una de las mejores voces del mercado.</p>
+            </div>
+            
+            <!-- Imagen oficial añadida -->
+            <div class="teto-img-container">
+                <img src="https://static.wikia.nocookie.net/synthv/images/9/9b/Synthesizer_V_AI_KASANE_TETO_Illust.png/revision/latest?cb=20240831225511" 
+                     alt="Diseño oficial de Kasane Teto Synthesizer V AI" 
+                     class="teto-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Razones -->
+    <section id="razones" class="section">
+        <h2 class="section-title">¿Por qué es el mejor banco de voz?</h2>
+        <div class="grid-razones">
+            <div class="card">
+                <h3>1. Versatilidad y Realismo AI</h3>
+                <p>Gracias a su motor en Synthesizer V, Teto puede sonar increíblemente humana, alternando entre notas potentes llenas de energía y susurros melancólicos con una naturalidad que pocos bancos de voz pueden imitar.</p>
+            </div>
+            <div class="card">
+                <h3>2. Identidad y Lore Único</h3>
+                <p>A diferencia de otros softwares puramente corporativos, Teto pertenece a la comunidad. Su diseño de quimera de 31 años (físicamente 15) y su obsesión por el pan francés le dan un carisma inigualable.</p>
+            </div>
+            <div class="card">
+                <h3>3. Legado de Resiliencia</h3>
+                <p>Teto representa el triunfo del esfuerzo de los fans. Su existencia demuestra que el talento de una comunidad apasionada puede rivalizar y superar a las grandes corporaciones del software musical.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Canciones Destacadas -->
+    <section id="canciones" class="section">
+        <h2 class="section-title">Éxitos que lo demuestran</h2>
+        <div class="canciones-list">
+            <div class="cancion-item">
+                <div>
+                    <span>01.</span> Faddish (Mitchie M)
+                </div>
+                <a href="https://www.youtube.com" target="_blank" class="enlace-cancion">Escuchar en YouTube</a>
+            </div>
+            <div class="cancion-item">
+                <div>
+                    <span>02.</span> Liar Dancer (Masarada)
+                </div>
+                <a href="https://www.youtube.com" target="_blank" class="enlace-cancion">Escuchar en YouTube</a>
+            </div>
+            <div class="cancion-item">
+                <div>
+                    <span>03.</span> Yoshiwara Lament (Asa)
+                </div>
+                <a href="https://www.youtube.com" target="_blank" class="enlace-cancion">Escuchar en YouTube</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de página (Footer) -->
+    <footer>
+        <p>&copy; 2026 - Creado por un Tetopedian apasionado. Kasane Teto es propiedad de Twindrill.</p>
+        <div class="footer-links">
+            <a href="http://kasaneteto.jp/" target="_blank">Sitio Oficial de Teto</a> | 
+            <a href="https://dreamtonics.com/synthesizerv/" target="_blank">Synthesizer V</a>
+        </div>
+    </footer>
+
+</body>
+</html>
